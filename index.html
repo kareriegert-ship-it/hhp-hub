@@ -87,7 +87,8 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
 .chk.on{background:var(--ink);border-color:var(--ink)}
 .chk.on::after{content:"";width:9px;height:5px;border:2px solid #000;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
 .plan.done span{text-decoration:line-through;color:var(--dim)}
-.chart{width:100%;height:190px;display:block}
+.chart{width:100%;height:auto;display:block;margin-top:6px}
+button.card{width:100%;font:inherit;color:inherit;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 .pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.pil{grid-template-columns:1fr 1fr}}
 .pil .card{padding:14px}
@@ -138,6 +139,19 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(16px);opacity:0;background:var(--ink);color:#000;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:90;transition:.22s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 /* login */
+.intro{min-height:calc(100vh - 57px);display:grid;place-items:center;padding:40px 20px;background:radial-gradient(ellipse at 50% 30%,#20251e 0%,#0b0c0a 70%)}
+.intro .in{width:100%;max-width:380px;text-align:center}
+.intro .brand{font-size:clamp(52px,14vw,84px);font-weight:800;letter-spacing:-.045em;line-height:.95;font-style:italic}
+.intro .brand span{color:var(--olive)}
+.intro .fm{text-align:left;margin-top:34px}
+.tile{cursor:pointer;transition:border-color .15s}.tile:hover{border-color:#ffffff30}.tile .go{float:right;color:var(--dim);font-size:13px}
+.ftbl td,.ftbl th{padding:8px 5px;font-size:13px;white-space:nowrap}.ftbl td:first-child,.ftbl th:first-child{padding-left:2px}.ftbl td:nth-child(2){white-space:normal;min-width:110px}.ftbl tr.off td{opacity:.45}.ftbl tfoot td{font-weight:700;border-top:1px solid var(--s3)}
+.pilt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:700px){.pilt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pilt button{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left}.pilt button.on{border-color:currentColor}
+.mat{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.mat:last-child{border-bottom:0}
+.mat .ty{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.cover{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
+
 .login{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:calc(100vh - 57px)}
 .login .pic{position:relative;overflow:hidden}
 .login .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.55)}
@@ -189,10 +203,22 @@ const S={
  metric:'vaha',per:'4',
  ex:[{n:'Bench press',pr:100,sets:[[97.5,3],[97.5,3],[95,4]],pv:'95 × 4'},{n:'Shyby s váhou',pr:25,sets:[[20,6],[20,6],[20,5]],pv:'17,5 × 6'},{n:'Tlaky jednoruček vsedě',pr:32,sets:[[30,8],[30,8],[30,7]],pv:'28 × 9'},{n:'Přítahy v předklonu',pr:90,sets:[[85,8],[85,8],[85,8]],pv:'80 × 8'}],
  done:{},
- meals:[['Snídaně','Ovesná kaše, whey, borůvky',42,true],['Oběd','Kuře, rýže, zelenina',48,true],['Svačina','Skyr, ořechy',24,false],['Večeře','Hovězí, brambory, salát',46,false],['Před spaním','Tvaroh 250 g',30,false]],
- conn:{strava:true,health:true,garmin:false},
+ meals:[['Snídaně','Ovesná kaše, whey, borůvky',42,true,520,62,14],['Oběd','Kuře, rýže, zelenina',48,true,640,78,12],['Svačina','Skyr, ořechy',24,false,330,14,18],['Večeře','Hovězí, brambory, salát',46,false,690,64,22],['Před spaním','Tvaroh 250 g',30,false,270,10,12]],
+ conn:{strava:true,health:true,garmin:false,hevy:true},
+ weight:86.2,wLog:false,apil:'',matFor:'all',
  travel:false,
  lessons:[['PHYSIQUE','Bílkoviny bez vážení',12,100,'physique',C.blue],['VITALITY','Spánek jako tréninkový nástroj',9,60,'mirrorbw',C.teal],['PERFORMANCE','Progresivní přetížení v praxi',14,0,'dips',C.amber],['FREEDOM','Trénink na cestách',8,0,'outdoor',C.olive],['PHYSIQUE','Jídlo v restauraci',7,0,'locker',C.blue],['VITALITY','Stres, kortizol a regenerace',11,0,'run',C.teal]],
+ mats:[
+  {p:'PHYSIQUE',t:'Bílkoviny bez vážení',ty:'Video',m:'12 min',f:'all',v:100},
+  {p:'PHYSIQUE',t:'Jídlo v restauraci: tahák',ty:'PDF',m:'2 strany',f:'all',v:0},
+  {p:'PHYSIQUE',t:'Tvůj plán na večerní hlad',ty:'Text',m:'3 min',f:'Martin K.',v:0},
+  {p:'VITALITY',t:'Spánek jako tréninkový nástroj',ty:'Video',m:'9 min',f:'all',v:60},
+  {p:'VITALITY',t:'Stres, kortizol a regenerace',ty:'Video',m:'11 min',f:'all',v:0},
+  {p:'PERFORMANCE',t:'Progresivní přetížení v praxi',ty:'Video',m:'14 min',f:'all',v:0},
+  {p:'PERFORMANCE',t:'Technika benche: tvoje video s poznámkami',ty:'Video',m:'4 min',f:'Martin K.',v:0},
+  {p:'FREEDOM',t:'Trénink na cestách',ty:'Video',m:'8 min',f:'all',v:0},
+  {p:'FREEDOM',t:'Služebka Brno: hotel a jídlo',ty:'PDF',m:'1 strana',f:'Martin K.',v:0},
+  {p:'FREEDOM',t:'Ranní rutina 10 minut',ty:'Odkaz',m:'5 min',f:'Jan Š.',v:0}],
  cf:'vse',q:'',cl:0,
  prog:{Po:['Upper A'],Út:['Běh Z2 40 min'],St:['Lower A'],Čt:['Mobilita'],Pá:['Upper B'],So:['Lower B','Běh intervaly'],Ne:['Volno']},
  leads:{Nový:[['Jakub M.','Instagram · 28 let','Nabrat svaly, IT'],['Tomáš R.','Doporučení · 31 let','Hubnutí, hodně cestuje']],'Hovor domluven':[['Petr S.','Instagram · 26 let','Rekompozice']],Nabídka:[['David H.','Instagram · 34 let','Výkon + půlmaraton']],Klient:[['Martin K.','Start 15. 10.','24 týdnů']]},
@@ -206,7 +232,10 @@ const CL=[
  {n:'Adam N.',p:'Physique',w:3,of:12,s:'warn',sc:58,last:'včera',paid:'25 000 Kč',note:'Výživa pod 60 % plánu'},
  {n:'Vojta B.',p:'Hybrid Performance',w:11,of:24,s:'warn',sc:63,last:'včera',paid:'40 000 Kč',note:'Váha stojí 3 týdny'}];
 const SC={ok:['V plánu','#9bc8a1'],warn:['Pozor','#dfaa78'],bad:['Potřebuje tě','#e5776b']};
-const DATA={vaha:{u:'kg',l:'Aktuální váha',v:'86,2',d:[91.4,90.6,89.9,89.1,88.6,87.7,86.6,86.2],c:C.olive},sila:{u:'kg',l:'Bench press, odhad 1RM',v:'108',d:[96,98,99,101,103,104,106,108],c:C.amber},beh:{u:'min/km',l:'Průměrné běžecké tempo',v:'6:11',d:[6.9,6.8,6.75,6.6,6.58,6.45,6.35,6.18],c:C.teal}};
+const DATA={vaha:{u:'kg',l:'Aktuální váha',v:'86,2',d:[91.4,90.6,89.9,89.1,88.6,87.7,86.6,86.2],c:C.olive,g:80,gl:'cíl 80',f:v=>v.toFixed(1).replace('.',',')},sila:{u:'kg',l:'Bench press, odhad 1RM',v:'108',d:[96,98,99,101,103,104,106,108],c:C.amber,g:110,gl:'cíl 110',f:v=>String(Math.round(v))},beh:{u:'min/km',l:'Průměrné běžecké tempo',v:'6:11',d:[6.9,6.8,6.75,6.6,6.58,6.45,6.35,6.18],c:C.teal,g:5.67,gl:'cíl 5:40',f:v=>Math.floor(v)+':'+String(Math.round((v%1)*60)).padStart(2,'0')}};
+const TYC={Video:'▶',PDF:'PDF',Text:'Aa',Odkaz:'↗'};
+const pcol=p=>(PIL.find(x=>x[0]===p)||PIL[0])[2];
+const kg=v=>v.toFixed(1).replace('.',',');
 
 /* ---------- helpers ---------- */
 const route=()=>(location.hash||'#login').slice(1);
@@ -214,8 +243,11 @@ const go=h=>{location.hash=h};
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
 function modal(h){document.getElementById('msheet').innerHTML=h;document.getElementById('modal').classList.add('on')}
 function close(){document.getElementById('modal').classList.remove('on')}
-function line(d,c,inv){const mx=Math.max(...d),mn=Math.min(...d),pad=(mx-mn)*.15||1;const y=v=>170-((v-mn+pad)/(mx-mn+2*pad))*150;const pts=d.map((v,i)=>[i*(600/(d.length-1)),y(v)]);const p=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
- return `<svg class="chart" viewBox="0 0 600 190" preserveAspectRatio="none"><defs><linearGradient id="g${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${[40,85,130].map(y=>`<line x1="0" x2="600" y1="${y}" y2="${y}" stroke="#ffffff10" stroke-dasharray="4 6"/>`).join('')}<path d="${p} L600 190 L0 190Z" fill="url(#g${c.slice(1)})"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
+function line(d,c,o={}){const W=600,H=250,L=10,R=34,T=34,B=40;const vals=o.g!=null?[...d,o.g]:d;const mx=Math.max(...vals),mn=Math.min(...vals),pad=(mx-mn)*.12||1;const y=v=>T+(1-(v-mn+pad)/(mx-mn+2*pad))*(H-T-B);const x=i=>L+i*((W-L-R)/(d.length-1));const pts=d.map((v,i)=>[x(i),y(v)]);const p=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');const f=o.f||(v=>String(v));const labs=o.labs||d.map((_,i)=>'T'+(i+1));const id='g'+c.slice(1)+Math.random().toString(36).slice(2,6);const last=pts[pts.length-1];
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf, aktuálně ${f(d[d.length-1])}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+ ${o.g!=null?`<line x1="${L}" x2="${W}" y1="${y(o.g)}" y2="${y(o.g)}" stroke="${c}" stroke-opacity=".55" stroke-dasharray="6 6"/><text x="${W-2}" y="${y(o.g)-8}" text-anchor="end" fill="${c}" font-size="20" opacity=".9">${o.gl||'cíl'}</text>`:''}
+ <path d="${p} L${last[0]} ${H-B} L${L} ${H-B}Z" fill="url(#${id})"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/>
+ ${pts.map((q,i)=>{const cur=i===pts.length-1;return `<g><title>${labs[i]}: ${f(d[i])}</title>${cur?`<circle cx="${q[0]}" cy="${q[1]}" r="13" fill="${c}" opacity=".18"/>`:''}<circle cx="${q[0]}" cy="${q[1]}" r="${cur?7:4.5}" fill="${cur?c:'#0b0c0a'}" stroke="${c}" stroke-width="2.5"/>${(cur||(d.length<=4&&i<d.length-2)||(d.length>4&&(d.length-1-i)%2===0))?`<text x="${q[0]}" y="${q[1]-16}" text-anchor="${i===0?'start':cur?'end':'middle'}" fill="${cur?'#f2f3ee':'#9a9d94'}" font-size="${cur?25:20}" font-weight="${cur?700:400}">${f(d[i])}</text>`:''}<text x="${q[0]}" y="${H-10}" text-anchor="${i===0?'start':cur?'end':'middle'}" fill="${cur?c:'#6c6f67'}" font-size="19" font-weight="${cur?700:400}">${cur?'Teď':labs[i]}</text></g>`}).join('')}</svg>`}
 function ring(v,c=C.olive,lab='HHP'){const r=50,cc=2*Math.PI*r;return `<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#ffffff12" stroke-width="9"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${cc*v/100} ${cc}"/></svg><div><span><b>${v}</b><span class="eb">${lab}</span></span></div></div>`}
 const hhp=()=>Math.round(PIL.reduce((a,p)=>a+p[3],0)/PIL.length);
 const head=(eb,t,sub,right='')=>`<div class="head"><div><div class="eb">${eb}</div><h1 style="margin-top:4px">${t}</h1>${sub?`<div class="mute small" style="margin-top:4px">${sub}</div>`:''}</div>${right}</div>`;
@@ -230,18 +262,18 @@ const cli=(cur,b)=>shell(CN,cur,'Your workspace',cwho,b,[['home','Home'],['treni
 const coa=(cur,b)=>shell(TN,cur,'Coach workspace',twho,b,[['c-prehled','Přehled'],['c-klienti','Klienti'],['c-programy','Programy'],['c-checkiny','Check-iny'],['vice','Více']]);
 
 /* ---------- LOGIN ---------- */
-function login(){return `<div class="login"><div class="pic"><img src="${IMG}mirrorbw.jpg" alt=""><div><div class="eb" style="color:#cfd2c9">Hybrid High Performance</div><h1 style="font-size:clamp(32px,5vw,52px);margin-top:8px">Four pillars.<br>One standard.</h1><p class="mute" style="margin-top:10px">Fitness = Freedom.</p></div></div>
-<div class="fm"><div style="width:100%;max-width:360px"><div class="row" style="margin-bottom:26px">${logoSvg()}<div><b style="font-style:italic;font-size:22px">HHP.</b><div class="eb">Performance Hub</div></div></div><h2>Přihlášení</h2><p class="mute small" style="margin:6px 0 16px">Přístup mají jen klienti HHP a coach. Každý vidí jen svá data.</p><label class="f" for="le">E-mail</label><input id="le" type="email" value="martin@example.cz" autocomplete="email"><button class="btn w" style="margin-top:14px" data-go="home">Poslat přihlašovací odkaz</button><p class="small dim" style="margin-top:14px">Bez hesla, odkaz přijde e-mailem.</p><div class="card" style="margin-top:22px;padding:14px"><div class="eb" style="margin-bottom:8px">Prototyp</div><div class="row"><a class="btn gh sm" href="#home">Vstoupit jako klient</a><a class="btn gh sm" href="#c-prehled">Jako coach</a></div></div></div></div></div>`}
+function login(){return `<div class="intro"><div class="in"><img src="icons/logo.png" alt="" style="width:34px;height:58px;margin:0 auto 18px;display:block"><div class="brand">HHP <span>HUB</span></div><div class="eb" style="margin-top:14px;letter-spacing:.28em">Four pillars. One standard.</div>
+<div class="fm"><label class="f" for="le">E-mail</label><input id="le" type="email" value="martin@example.cz" autocomplete="email"><button class="btn w" style="margin-top:12px" data-go="home">Poslat přihlašovací odkaz</button><p class="small dim" style="margin-top:12px;text-align:center">Bez hesla, odkaz přijde e-mailem. Každý vidí jen svá data.</p><div class="row" style="justify-content:center;margin-top:18px"><a class="btn gh sm" href="#home">Demo: klient</a><a class="btn gh sm" href="#c-prehled">Demo: coach</a></div></div></div></div>`}
 
 /* ---------- CLIENT ---------- */
-function home(){const d=DATA[S.metric];const dd=S.per==='4'?d.d.slice(-4):d.d;const labs=S.per==='4'?['T5','T6','T7','T8']:['T1','T2','T3','T4','T5','T6','T7','T8'];const done=S.plan.filter(p=>p[2]).length;return cli('home',`
+function home(){const d=DATA[S.metric];const dd=S.per==='4'?d.d.slice(-4):d.d;const labs=S.per==='4'?['T5','T6','T7','T8']:['T1','T2','T3','T4','T5','T6','T7','T8'];const dv=S.metric==='vaha'?kg(S.weight):d.v;const done=S.plan.filter(p=>p[2]).length;return cli('home',`
 ${head('Your performance space','Vítej, Martine.','Pátek 12. prosince 2026',`<button class="btn gh sm" data-act="notif">${svg('bell')} 2</button>`)}
 <div class="card ol"><div class="row sp" style="align-items:flex-start"><div><div class="eb" style="color:var(--olive)">HHP / Private client</div><h2 style="margin-top:6px">Martin K.</h2><div class="mute small">Hybrid Performance Program · coach Ondra</div></div><span style="color:var(--olive)">${svg('shield').replace('<svg','<svg width="22" height="22"')}</span></div><div class="row sp small" style="margin-top:16px"><span>Průběh spolupráce</span><span class="mute">Týden 8 / 24</span></div><div class="prog-line"><i style="width:33%"></i></div></div>
-<div class="g4" style="margin-top:14px">${[['Aktuální váha','86,2 kg','−5,2 kg od začátku',C.olive],['Tréninky','3 / 4','tento týden',C.blue],['Průměrný spánek','7,5 h','posledních 7 dní',C.teal],['Denní příjem','2 450','kcal · plán',C.sage]].map(([a,b,c,col])=>`<div class="card"><div class="small mute">${a}</div><div class="num" style="color:${col};margin-top:4px">${b}</div><div class="small dim">${c}</div></div>`).join('')}</div>
+<div class="g4" style="margin-top:14px">${[['Aktuální váha',kg(S.weight)+' kg',(S.wLog?'zapsáno dnes · ':'')+'−'+kg(91.4-S.weight)+' kg od začátku',C.olive,'weight','+ zapsat'],['Tréninky','3 / 4','tento týden',C.blue,'trenink','›'],['Průměrný spánek','7,5 h','posledních 7 dní',C.teal,'vitalita','›'],['Denní příjem',kcalEaten().toLocaleString('cs-CZ'),'z 2 450 kcal · food plan',C.sage,'food','›']].map(([a,b,c,col,k,g])=>`<button class="card tile" style="text-align:left" data-tile="${k}"><div class="small mute">${a}<span class="go" style="${g[0]==='+'?'color:'+col:''}">${g}</span></div><div class="num" style="color:${col};margin-top:4px">${b}</div><div class="small dim">${c}</div></button>`).join('')}</div>
 <div class="g3" style="margin-top:14px">
  <div class="card s2"><div class="row sp"><h3>Můj progres</h3><div class="seg">${[['vaha','Váha'],['sila','Síla'],['beh','Běh']].map(([k,l])=>`<button class="${S.metric===k?'on':''}" data-metric="${k}">${l}</button>`).join('')}</div></div>
-  <div class="row sp" style="margin-top:14px;align-items:flex-end"><div><div class="num">${d.v} <span class="small mute">${d.u}</span></div><div class="small dim">${d.l}</div></div><div class="seg">${[['4','4T'],['all','Vše']].map(([k,l])=>`<button class="${S.per===k?'on':''}" data-per="${k}">${l}</button>`).join('')}</div></div>
-  ${line(dd,d.c)}<div class="row sp small dim">${labs.map(l=>`<span>${l}</span>`).join('')}</div></div>
+  <div class="row sp" style="margin-top:14px;align-items:flex-end"><div><div class="num">${dv} <span class="small mute">${d.u}</span></div><div class="small dim">${d.l}</div></div><div class="seg">${[['4','4T'],['all','Vše']].map(([k,l])=>`<button class="${S.per===k?'on':''}" data-per="${k}">${l}</button>`).join('')}</div></div>
+  ${line(dd,d.c,{g:d.g,gl:d.gl,f:d.f,labs})}<div class="small dim">Puntík = týden, velký puntík = kde jsi teď. Čárkovaně cíl.</div></div>
  <div class="card"><div class="row sp"><h3>Dnešní plán</h3><span class="small dim">${done} / ${S.plan.length}</span></div>${S.plan.map((p,i)=>`<div class="plan ${p[2]?'done':''}" style="border-color:${p[1]}"><button class="chk ${p[2]?'on':''}" data-plan="${i}" aria-label="Splněno"></button><span style="flex:1">${p[0]}</span><a href="#${p[3]}" class="dim small">›</a></div>`).join('')}</div>
 </div>
 <div class="g2" style="margin-top:14px">
@@ -252,27 +284,30 @@ ${head('Your performance space','Vítej, Martine.','Pátek 12. prosince 2026',`<
 
 function trenink(){const tr=S.travel;const list=tr?[{n:'Kliky s pauzou',pr:0,sets:[[0,15],[0,15],[0,12]],pv:'× 14'},{n:'Bulharské dřepy',pr:0,sets:[[0,12],[0,12],[0,12]],pv:'× 12'},{n:'Pike kliky',pr:0,sets:[[0,10],[0,10],[0,8]],pv:'× 9'}]:S.ex;return cli('trenink',`
 ${head('Performance · Trénink',tr?'Hotel: celé tělo':'Upper Body A','Týden 8 · Den 5 · cca 60 min',`<div class="row"><span class="small mute">Režim cestování</span><button class="chk ${tr?'on':''}" data-act="travel" aria-label="Režim cestování" style="width:28px;height:28px"></button></div>`)}
+<div class="row" style="margin-bottom:14px"><span class="chip" style="${S.conn.hevy?'color:var(--ink);border-color:#91b4e455':''}">${S.conn.hevy?'● Hevy propojeno · série se propisují oběma směry':'Hevy nepropojeno'}</span><button class="btn gh sm" data-act="hevy">${S.conn.hevy?'Načíst z Hevy':'Propojit Hevy'}</button></div>
 ${tr?`<div class="card ol" style="margin-bottom:14px"><b style="color:var(--olive)">FREEDOM:</b> <span class="mute">Plán je přepnutý na trénink bez vybavení. Žádný týden nepropadne kvůli cestě.</span></div>`:''}
 <div class="g2">${list.map((e,i)=>`<div class="card"><div class="row sp"><h3 style="color:var(--blue)">${e.n}</h3>${e.pr?`<span class="small dim">PR ${String(e.pr).replace('.',',')} kg</span>`:''}</div><div class="set h" style="margin-top:10px"><span>#</span><span>kg</span><span>Opak.</span><span>Minule</span><span></span></div>${e.sets.map((s,j)=>{const k=i+'-'+j,d=S.done[k];return `<div class="set"><span class="dim" style="text-align:center">${j+1}</span><input type="number" step="0.5" value="${s[0]}" data-w="${k}" aria-label="kg"><input type="number" value="${s[1]}" data-r="${k}" aria-label="opakování"><span class="pv">${e.pv}</span><button class="chk ${d?'on':''}" data-set="${k}" aria-label="Série hotová"></button></div>`}).join('')}</div>`).join('')}</div>
 <div class="row" style="margin-top:16px"><button class="btn" data-act="finish">Dokončit trénink</button><span class="small dim">Zkus zapsat váhu nad osobní rekord a odškrtnout sérii.</span></div>`)}
 
-function vyziva(){const p=S.meals.filter(m=>m[3]).reduce((a,m)=>a+m[2],0);return cli('vyziva',`
-${head('Physique · Výživa','Výživa podle plánu','Bez vážení. Odškrtáváš jídla od Ondry.')}
-<div class="g4">${[['Bílkoviny',p+' g','cíl 175 g',p/175],['Energie','2 450','kcal · plán',.62],['Voda','2,4 l','cíl 3,5 l',.68],['Zelenina','2 porce','cíl 4',.5]].map(([a,b,c,v])=>`<div class="card"><div class="small mute">${a}</div><div class="num" style="color:var(--sage)">${b}</div><div class="bar" style="margin:8px 0 4px"><i style="width:${Math.min(100,v*100)}%;background:var(--sage)"></i></div><div class="small dim">${c}</div></div>`).join('')}</div>
-<div class="g2" style="margin-top:14px"><div class="card"><h3 style="margin-bottom:6px">Dnešní jídla</h3>${S.meals.map((m,i)=>`<div class="plan ${m[3]?'done':''}" style="border-color:var(--sage)"><button class="chk ${m[3]?'on':''}" data-meal="${i}" aria-label="Snědeno"></button><div style="flex:1"><span>${m[0]}</span><div class="small dim">${m[1]}</div></div><span class="small mute">${m[2]} g B</span></div>`).join('')}<button class="btn gh sm" style="margin-top:8px" data-act="swap">Vyměnit jídlo za alternativu</button></div>
+function kcalEaten(){return S.meals.filter(m=>m[3]).reduce((a,m)=>a+m[4],0)}
+function vyziva(){const E=S.meals.filter(m=>m[3]);const sum=i=>E.reduce((a,m)=>a+m[i],0);const p=sum(2),k=sum(4),cb=sum(5),ft=sum(6);const T=S.meals.reduce((a,m)=>[a[0]+m[2],a[1]+m[4],a[2]+m[5],a[3]+m[6]],[0,0,0,0]);return cli('vyziva',`
+${head('Physique · Výživa','Food plan','Jídelníček od Ondry. Odškrtni, co jsi snědl, tabulka se přepočítá.')}
+<div class="g4">${[['Energie',k.toLocaleString('cs-CZ'),'z 2 450 kcal',k/2450],['Bílkoviny',p+' g','cíl 175 g',p/175],['Sacharidy',cb+' g','cíl 230 g',cb/230],['Tuky',ft+' g','cíl 80 g',ft/80]].map(([a,b,c,v])=>`<div class="card"><div class="small mute">${a}</div><div class="num" style="color:var(--sage)">${b}</div><div class="bar" style="margin:8px 0 4px"><i style="width:${Math.min(100,v*100)}%;background:var(--sage)"></i></div><div class="small dim">${c}</div></div>`).join('')}</div>
+<div class="card" id="food" style="margin-top:14px;padding:12px 8px;overflow-x:auto"><div class="row sp" style="padding:0 6px 6px"><h3>Dnešní jídelníček</h3><button class="btn gh sm" data-act="swap">Vyměnit jídlo</button></div><table class="tbl ftbl"><thead><tr><th></th><th>Jídlo</th><th>kcal</th><th>B</th><th>S</th><th>T</th></tr></thead><tbody>${S.meals.map((m,i)=>`<tr class="${m[3]?'':'off'}"><td style="width:36px"><button class="chk ${m[3]?'on':''}" data-meal="${i}" aria-label="Snědeno"></button></td><td><b>${m[0]}</b><div class="small dim">${m[1]}</div></td><td>${m[4]}</td><td>${m[2]}</td><td>${m[5]}</td><td>${m[6]}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td>Snědeno<div class="small dim" style="font-weight:400">z plánu</div></td>${[[k,T[1]],[p,T[0]],[cb,T[2]],[ft,T[3]]].map(([a,b])=>`<td>${a}<div class="small dim" style="font-weight:400">${b}</div></td>`).join('')}</tr></tfoot></table></div>
+<div class="g2" style="margin-top:14px"><div class="card" style="overflow-x:auto"><h3>Týden v tabulce</h3><table class="tbl ftbl" style="margin-top:6px"><thead><tr><th>Den</th><th>kcal</th><th>Bílk.</th><th>Plán</th></tr></thead><tbody>${[['Po',2410,172,96],['Út',2520,168,94],['St',2190,151,82],['Čt',2460,176,98],['Pá',k,p,Math.round(k/2450*100)]].map(([a,b,c,d])=>`<tr><td>${a}</td><td>${b.toLocaleString('cs-CZ')}</td><td>${c} g</td><td style="color:${d>=90?'var(--sage)':'var(--amber)'}">${d} %</td></tr>`).join('')}</tbody></table></div>
 <div class="grid" style="align-content:start"><div class="card"><h3>Jíš venku?</h3><p class="small mute">Vyber typ podniku. Řeknu ti, co si dát, aby to sedělo do plánu.</p><div class="row">${['Burger','Asijská','Italská','Steak','Firemní oběd'].map(x=>`<button class="chip" data-rest="${x}">${x}</button>`).join('')}</div><p id="rest" class="small" style="margin:10px 0 0"></p></div><div class="card ol"><div class="eb" style="color:var(--olive)">Poznámka od Ondry</div><p style="margin:6px 0 0">„Večeři klidně posuň, ale bílkoviny dotáhni. Tvaroh před spaním je tvoje pojistka.“</p></div></div></div>`)}
 
 function vykon(){return cli('vykon',`
 ${head('Performance · Výkonnost','Výkonnost','Síla, kondice a sportovní progres')}
 <div class="g4">${[['Bench press','108 kg','odhad 1RM, +12 kg'],['Mrtvý tah','170 kg','+15 kg'],['Běh 5 km','30:55','tempo 6:11'],['VO₂ max','49','z hodinek, +3']].map(([a,b,c])=>`<div class="card"><div class="small mute">${a}</div><div class="num" style="color:var(--amber)">${b}</div><div class="small dim">${c}</div></div>`).join('')}</div>
-<div class="g2" style="margin-top:14px"><div class="card"><h3>Síla · odhad 1RM</h3>${line(DATA.sila.d,C.amber)}<div class="row sp small dim"><span>T1</span><span>T8</span></div></div><div class="card"><h3>Běžecké tempo</h3>${line(DATA.beh.d,C.teal)}<div class="row sp small dim"><span>T1 6:54</span><span>T8 6:11 min/km</span></div></div>
+<div class="g2" style="margin-top:14px"><div class="card"><h3>Síla · odhad 1RM</h3>${line(DATA.sila.d,C.amber,{g:110,gl:'cíl 110',f:DATA.sila.f})}</div><div class="card"><h3>Běžecké tempo <span class="small dim">min/km</span></h3>${line(DATA.beh.d,C.teal,{g:5.67,gl:'cíl 5:40',f:DATA.beh.f})}</div>
 <div class="card s2"><h3 style="margin-bottom:6px">Osobní rekordy</h3>${[['Bench press','100 kg × 3','minulý týden',1],['Mrtvý tah','160 kg × 3','před 2 týdny'],['Shyby','+25 kg × 5','před 3 týdny'],['Běh 10 km','1:04:20','Strava, 29. 11.']].map(([a,b,c,n])=>`<div class="li"><div style="flex:1"><b>${a}</b><div class="small dim">${c}</div></div><span style="color:${n?'var(--amber)':'inherit'};font-weight:600">${b}</span><button class="btn gh sm" data-ach="${a}|${b}">Achievement</button></div>`).join('')}</div></div>`)}
 
 function vitalita(){const sl=[7.1,6.4,7.8,7.6,8.1,7.2,7.9];return cli('vitalita',`
 ${head('Vitality · Vitalita','Vitalita','Spánek, regenerace a energie · z hodinek')}
 <div class="g4">${[['Spánek','7,5 h','průměr 7 dní'],['Klidový tep','54','tepů/min, −4'],['HRV','62 ms','nad tvým průměrem'],['Kroky','8 940','průměr dne']].map(([a,b,c])=>`<div class="card"><div class="small mute">${a}</div><div class="num" style="color:var(--teal)">${b}</div><div class="small dim">${c}</div></div>`).join('')}</div>
 <div class="g2" style="margin-top:14px"><div class="card"><h3>Spánek · 7 dní</h3><div style="display:flex;gap:8px;align-items:flex-end;height:160px;margin-top:14px">${sl.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><span class="small dim">${String(v).replace('.',',')}</span><div style="width:100%;height:${(v-5)/3.5*100}%;background:${v>=7?C.teal:C.teal+'55'};border-radius:6px"></div><span class="small dim">${['Po','Út','St','Čt','Pá','So','Ne'][i]}</span></div>`).join('')}</div></div>
-<div class="card"><h3>Připravenost dnes</h3><div class="row" style="gap:18px;margin-top:10px">${ring(81,C.teal,'Ready')}<p class="mute small" style="flex:1">Spánek i HRV v normě. Dnešní trénink jeď naplno.</p></div><h3 style="margin-top:16px">Napojení</h3>${[['strava','Strava','#fc4c02'],['health','Apple Health','#ff375f'],['garmin','Garmin','#007cc3']].map(([k,n,c])=>`<div class="li"><span class="av" style="background:${c};color:#fff;border:0;width:32px;height:32px">${n[0]}</span><span style="flex:1">${n}</span><button class="btn sm ${S.conn[k]?'gh':''}" data-conn="${k}">${S.conn[k]?'Napojeno ✓':'Připojit'}</button></div>`).join('')}</div></div>`)}
+<div class="card"><h3>Připravenost dnes</h3><div class="row" style="gap:18px;margin-top:10px">${ring(81,C.teal,'Ready')}<p class="mute small" style="flex:1">Spánek i HRV v normě. Dnešní trénink jeď naplno.</p></div><h3 style="margin-top:16px">Napojení</h3><p class="small dim" style="margin:2px 0 0">Data z hodinek a aplikací se propisují samy: spánek, tep, HRV, kroky, běhy, tréninky.</p>${[['health','Apple Health / Apple Watch','#ff375f'],['garmin','Garmin','#007cc3'],['strava','Strava','#fc4c02'],['hevy','Hevy (posilovna)','#3b82f6']].map(([k,n,c])=>`<div class="li"><span class="av" style="background:${c};color:#fff;border:0;width:32px;height:32px">${n[0]}</span><span style="flex:1">${n}</span><button class="btn sm ${S.conn[k]?'gh':''}" data-conn="${k}">${S.conn[k]?'Napojeno ✓':'Připojit'}</button></div>`).join('')}</div></div>`)}
 
 function cesta(){const ms=[['Start','15. 10. · vstupní měření, 91,4 kg',1],['Týden 4','První check-in fotky, −2,6 kg',1],['Týden 8','Bench 100 kg, běh pod 6:15',2],['Týden 12','Cíl: 84 kg, 10 km pod 60 min',0],['Týden 24','Cíl: 80 kg, půlmaraton',0]];return cli('cesta',`
 ${head('Moje cesta','Moje cesta','Cíle, milníky a proměna v průběhu spolupráce')}
@@ -283,7 +318,7 @@ ${head('Moje cesta','Moje cesta','Cíle, milníky a proměna v průběhu spolupr
 
 function checkin(){return cli('checkin',`
 ${head('Check-in','Týdenní check-in','Týden 8 · do neděle 20:00 · Ondra odpoví do 24 h')}
-<div class="g2"><div class="card"><div class="g2" style="gap:10px"><div><label class="f" for="cw">Váha (kg)</label><input id="cw" type="number" step="0.1" value="86.2"></div><div><label class="f" for="cp">Pas (cm)</label><input id="cp" type="number" value="88"></div></div>
+<div class="g2"><div class="card"><div class="g2" style="gap:10px"><div><label class="f" for="cw">Váha (kg)${S.wLog?' <span style="color:var(--olive)">· z dnešního zápisu</span>':''}</label><input id="cw" type="number" step="0.1" value="${S.weight}"></div><div><label class="f" for="cp">Pas (cm)</label><input id="cp" type="number" value="88"></div></div>
 <label class="f">Energie tento týden: <b id="ev">7</b>/10</label><input type="range" min="1" max="10" value="7" style="width:100%;accent-color:#d5a0ae" data-ev aria-label="Energie">
 <label class="f" for="q1">Co se povedlo?</label><textarea id="q1">Všechny 4 tréninky, i ve středu na služebce.</textarea><label class="f" for="q2">Co nešlo?</label><textarea id="q2"></textarea><label class="f" for="q3">Otázka na Ondru</label><textarea id="q3">Večer mám pořád hlad, co s tím?</textarea></div>
 <div class="grid" style="align-content:start"><div class="card"><h3>Fotky</h3><p class="small dim">Zepředu, z boku, zezadu. Ve stejném světle jako minule.</p><div class="g3" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px">${['Zepředu','Z boku','Zezadu'].map((x,i)=>`<label style="cursor:pointer"><input type="file" accept="image/*" data-ph="${i}" hidden><div class="ph" id="ph${i}" style="border:1px dashed var(--s3)">+ ${x}</div></label>`).join('')}</div></div>
@@ -291,10 +326,14 @@ ${head('Check-in','Týdenní check-in','Týden 8 · do neděle 20:00 · Ondra od
 <button class="btn w" style="background:var(--rose)" data-act="ci">Odeslat Ondrovi</button>
 <div class="card"><h3>Minulý týden</h3><p class="small" style="margin:8px 0 0">„Super týden. Spánek drž, na bench přidáme 2,5 kg.“ <span class="dim">· Ondra</span></p></div></div></div>`)}
 
-function academy(){return cli('academy',`
-${head('HHP Academy','HHP Academy','Knowledge napříč čtyřmi pilíři. Jen pro klienty HHP.')}
-<div class="card ol row sp" style="margin-bottom:14px"><div><div class="eb" style="color:var(--olive)">Pokračuj</div><h3 style="margin-top:4px">Spánek jako tréninkový nástroj</h3><div class="small mute">Lekce 3 z 5 · 9 min</div></div><button class="btn sm" data-act="lesson">Pokračovat</button></div>
-<div class="g3">${S.lessons.map(([p,t,m,v,im,c])=>`<div class="lesson"><div class="cv"><img src="${IMG}${im}.jpg" alt=""><span class="eb" style="color:${c}">${p}</span></div><div class="bd"><b>${t}</b><div class="row sp small dim" style="margin-top:6px"><span>${m} min</span><span>${v===100?'✓ hotovo':v?v+' %':''}</span></div><div class="bar" style="margin-top:8px"><i style="width:${v}%;background:${c}"></i></div></div></div>`).join('')}</div>`)}
+function myMats(){return S.mats.filter(m=>m.f==='all'||m.f==='Martin K.')}
+function matRow(m,i,coach){const c=pcol(m.p);return `<div class="mat" data-mat="${i}"><span class="ty" style="background:${c}1f;color:${c}">${TYC[m.ty]}</span><div style="flex:1;min-width:0"><b>${esc(m.t)}</b><div class="small dim">${m.ty} · ${m.m}${m.f!=='all'?` · <span style="color:var(--olive)">${coach?'jen pro '+esc(m.f):'jen pro tebe'}</span>`:''}</div></div>${m.v===100?'<span class="small" style="color:var(--sage)">✓</span>':m.v?`<span class="small dim">${m.v} %</span>`:'<span class="chev">›</span>'}</div>`}
+function academy(){const M=myMats();const sel=S.apil;return cli('academy',`
+${head('HHP Academy','HHP Academy',sel?'Materiály k pilíři '+sel:'Vyber pilíř a otevři materiály, které ti Ondra připravil.')}
+<div class="pilt">${PIL.map(([p,d,c])=>{const n=M.filter(m=>m.p===p).length,own=M.filter(m=>m.p===p&&m.f!=='all').length;return `<button data-apil="${p}" class="${sel===p?'on':''}" style="color:${c}"><div class="eb" style="color:${c}">${p}</div><div class="small mute" style="margin-top:4px">${d}</div><div class="small" style="margin-top:8px;color:var(--ink)">${n} materiálů${own?` · <span style="color:var(--olive)">${own} pro tebe</span>`:''}</div></button>`}).join('')}</div>
+${sel?`<div class="card" style="margin-top:14px"><div class="row sp"><h3 style="color:${pcol(sel)}">${sel}</h3><button class="btn gh sm" data-apil="">Všechny pilíře</button></div>${M.map((m,i)=>[m,i]).filter(([m])=>m.p===sel).map(([m])=>matRow(m,S.mats.indexOf(m))).join('')}</div>`:
+`<div class="card ol row sp" style="margin-top:14px"><div><div class="eb" style="color:var(--olive)">Pokračuj</div><h3 style="margin-top:4px">Spánek jako tréninkový nástroj</h3><div class="small mute">VITALITY · video · 60 %</div></div><button class="btn sm" data-mat="${S.mats.findIndex(m=>m.v===60)}">Pokračovat</button></div>
+<div class="card" style="margin-top:14px"><div class="row sp"><h3>Od Ondry jen pro tebe</h3><span class="tag" style="background:#b5c5a022;color:var(--olive)">osobní</span></div>${M.filter(m=>m.f!=='all').map(m=>matRow(m,S.mats.indexOf(m))).join('')||'<p class="small dim">Zatím nic.</p>'}</div>`}`)}
 
 function report(){return cli('report',`
 ${head('Performance Report','Listopad 2026','Automatické měsíční vyhodnocení · týdny 4–8',`<button class="btn gh sm" data-act="pdf">Uložit jako PDF</button>`)}
@@ -325,7 +364,7 @@ function cklient(){const c=CL[S.cl];return coa('c-klienti',`
 <a href="#c-klienti" class="small mute">← Klienti</a>
 <div class="head" style="margin-top:12px"><div class="row"><span class="av" style="width:56px;height:56px;font-size:18px">${c.n.split(' ').map(x=>x[0]).join('')}</span><div><div class="eb">HHP / Private client</div><h1 style="font-size:28px">${c.n}</h1><div class="small mute">${c.p} · týden ${c.w}/${c.of} · <span style="color:${SC[c.s][1]}">● ${SC[c.s][0]}</span></div></div></div><div class="row"><button class="btn gh sm" data-act="msg">Napsat</button><button class="btn gh sm" data-act="rec">Nahrát video feedback</button><a class="btn sm" href="#c-programy">Upravit program</a></div></div>
 <div class="pil">${PIL.map((p,i)=>`<div class="card"><div class="eb" style="color:${p[2]}">${p[0]}</div><div class="num" style="margin-top:4px">${Math.max(30,Math.min(98,p[3]+(c.sc-82)+i*2))}</div></div>`).join('')}</div>
-<div class="g2" style="margin-top:14px"><div class="card"><h3>Váha</h3>${line(DATA.vaha.d,C.olive)}<div class="row sp small dim"><span>T1 91,4</span><span>T8 86,2 kg</span></div></div>
+<div class="g2" style="margin-top:14px"><div class="card"><h3>Váha</h3>${line(DATA.vaha.d,C.olive,{g:80,gl:'cíl 80',f:DATA.vaha.f})}</div>
 <div class="card"><div class="row sp"><h3>Poslední check-in</h3><span class="tag" style="background:#d5a0ae22;color:var(--rose)">čeká</span></div><p class="small dim" style="margin:6px 0">Neděle · 86,2 kg · pas 88 cm · energie 7/10</p><p>„Všechny 4 tréninky, i ve středu na služebce. Večer mám pořád hlad.“</p><a class="btn sm" href="#c-checkiny">Odpovědět</a></div>
 <div class="card"><h3>Poznámky coache</h3><p class="small mute">IT, 2× měsíčně služebka Brno. Nesnáší ryby. Cíl půlmaraton v květnu. Večer hlad → sacharidy na večer.</p><div class="row"><span class="chip">Strava ✓</span><span class="chip">Apple Health ✓</span><span class="chip">Uhrazeno ${c.paid}</span></div></div>
 <div class="card"><h3>Program</h3><div class="small dim">Hybrid 4+2 · blok 2 ze 6</div>${[['Bench press','100 kg × 3 ★'],['Mrtvý tah','160 kg × 3'],['Běh Z2','40 min · 6:30']].map(([a,b])=>`<div class="li"><span style="flex:1">${a}</span><span class="mute">${b}</span></div>`).join('')}</div></div>`)}
@@ -341,9 +380,17 @@ ${head('Check-ins','Check-iny',`${S.checkins.filter(c=>!c.done).length} čeká n
 <div class="grid">${S.checkins.map((c,i)=>`<div class="card" style="${c.done?'opacity:.55':''}"><div class="row sp"><div class="row"><span class="av">${c.n.split(' ').map(x=>x[0]).join('')}</span><div><b>${c.n}</b><div class="small dim">${c.w} · energie ${c.e}/10</div></div></div>${c.done?'<span class="tag" style="background:#9bc8a122;color:var(--sage)">odpovězeno</span>':'<span class="tag" style="background:#d5a0ae22;color:var(--rose)">čeká</span>'}</div>
 <div class="g2" style="margin-top:12px"><div><p>„${c.t}“</p><div class="g3" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['Zepředu','Z boku','Zezadu'].map(x=>`<div class="ph">${x}</div>`).join('')}</div></div>${c.done?'':`<div><textarea placeholder="Tvoje odpověď…" aria-label="Odpověď"></textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-ci="${i}">Odeslat</button><button class="btn gh sm" data-act="rec">Video odpověď</button><button class="btn gh sm" data-act="voice">Hlasovka</button></div></div>`}</div></div>`).join('')}</div>`)}
 
-function cacademy(){return coa('c-academy',`
-${head('HHP Academy','Academy · obsah','Lekce pro klienty podle pilířů',`<button class="btn sm" data-act="newles">+ Nová lekce</button>`)}
-<div class="card" style="padding:6px 8px;overflow-x:auto"><table class="tbl"><thead><tr><th>Lekce</th><th>Pilíř</th><th>Délka</th><th>Dokončilo</th><th>Stav</th></tr></thead><tbody>${S.lessons.map(([p,t,m],i)=>`<tr><td><b>${t}</b></td><td><span class="small" style="color:${PIL.find(x=>x[0]===p)[2]}">${p}</span></td><td>${m} min</td><td>${[6,4,2,1,0,0][i]} / 6</td><td>${i<4?'<span class="tag" style="background:#9bc8a122;color:var(--sage)">Publikováno</span>':'<span class="tag" style="background:#ffffff12;color:var(--mute)">Koncept</span>'}</td></tr>`).join('')}</tbody></table></div>`)}
+function cacademy(){const F=S.matFor;const L=S.mats.filter(m=>F==='all'||m.f==='all'||m.f===F);return coa('c-academy',`
+${head('HHP Academy','Academy · materiály','Nahráváš sám. Pro všechny klienty, nebo jen pro jednoho.')}
+<div class="g3"><div class="card"><h3>Přidat materiál</h3>
+<label class="f" for="mp">Pilíř</label><select id="mp">${PIL.map(p=>`<option>${p[0]}</option>`).join('')}</select>
+<label class="f" for="mt">Typ</label><select id="mt">${Object.keys(TYC).map(t=>`<option>${t}</option>`).join('')}</select>
+<label class="f" for="mn">Název</label><input id="mn" type="text" placeholder="Např. Jak jíst na dovolené">
+<label class="f" for="mf">Pro koho</label><select id="mf"><option value="all">Všichni klienti</option>${CL.map(c=>`<option ${c.n==='Martin K.'?'selected':''}>${c.n}</option>`).join('')}</select>
+<label class="f">Soubor nebo odkaz</label><label class="btn gh sm" style="display:inline-flex;cursor:pointer"><input type="file" hidden data-up>Nahrát video / PDF</label>
+<button class="btn w" style="margin-top:14px" data-act="addmat">Přidat do Academy</button><p class="small dim" style="margin:8px 0 0">Klient ho hned uvidí u svého pilíře.</p></div>
+<div class="card s2" style="overflow-x:auto"><div class="row sp"><h3>Obsah</h3><select data-matfor style="width:auto;min-height:36px;padding:6px 10px;font-size:14px"><option value="all" ${F==='all'?'selected':''}>Všechny materiály</option>${CL.map(c=>`<option ${F===c.n?'selected':''}>${c.n}</option>`).join('')}</select></div>
+${PIL.map(([p,,c])=>{const R=L.filter(m=>m.p===p);return R.length?`<div class="eb" style="color:${c};margin:14px 0 2px">${p}</div>${R.map(m=>`<div class="li"><span class="ty small" style="color:${c};width:36px">${TYC[m.ty]}</span><div style="flex:1;min-width:0"><b>${esc(m.t)}</b><div class="small dim">${m.ty} · ${m.f==='all'?'všichni klienti':'jen '+esc(m.f)}</div></div><button class="btn gh sm" data-delmat="${S.mats.indexOf(m)}" aria-label="Smazat">✕</button></div>`).join('')}`:''}).join('')}</div></div>`)}
 
 function cleady(){return coa('c-leady',`
 ${head('Sales & Leads','Sales & Leads','Od prvního kontaktu po klienta',`<button class="btn sm" data-act="newlead">+ Lead</button>`)}
@@ -364,6 +411,7 @@ function render(){let r=route();if(!V[r])r='login';document.getElementById('root
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 
 document.addEventListener('click',e=>{
+ const mt=e.target.closest('[data-mat]');if(mt&&!e.target.closest('[data-apil]')){const m=S.mats[+mt.dataset.mat];if(m){const c=pcol(m.p);modal(`<div class="cover" style="background:linear-gradient(150deg,${c}33,#121311);border-radius:12px"><span class="eb" style="color:${c}">${m.p} · ${m.ty}</span><div><div style="font-size:26px;font-weight:700;line-height:1.1">${esc(m.t)}</div><div class="small mute" style="margin-top:6px">${m.m}${m.f!=='all'?' · připraveno jen pro '+esc(m.f):''}</div></div></div><p class="small mute" style="margin:12px 0">${m.ty==='Video'?'Tady se přehraje Ondrovo video.':m.ty==='PDF'?'Tady se otevře PDF.':m.ty==='Odkaz'?'Tady se otevře odkaz.':'Tady bude Ondrův text.'}</p><div class="row"><button class="btn" style="flex:1" data-act="matdone" data-i="${S.mats.indexOf(m)}">Označit jako hotové</button><button class="btn gh" data-act="close">Zavřít</button></div>`)}return}
  const tr=e.target.closest('tr[data-cl]');if(tr){S.cl=+tr.dataset.cl;go('c-klient');return}
  const a=e.target.closest('a[data-cl]');if(a){S.cl=+a.dataset.cl;e.preventDefault();go('c-klient');return}
  if(e.target.id==='modal'||e.target.closest('[data-close]')){close();if(!e.target.closest('a'))return}
@@ -377,6 +425,9 @@ document.addEventListener('click',e=>{
  if(d.cf){S.cf=d.cf;render();return}
  if(d.conn){S.conn[d.conn]=!S.conn[d.conn];toast(S.conn[d.conn]?'Napojeno, data se synchronizují':'Odpojeno');render();return}
  if(d.rest){const o={Burger:'Single burger bez majonézy, salát místo hranolek.',Asijská:'Kuře nebo krevety, rýže, víc zeleniny, omáčku bokem.',Italská:'Pasta s kuřetem nebo tuňákem, bez smetany.',Steak:'Steak 250 g, brambory, zelenina. Ideální.',['Firemní oběd']:'Maso + příloha, polévka ano, dezert vynech.'};document.getElementById('rest').textContent=o[d.rest];return}
+ if(d.tile){const k=d.tile;if(k==='weight'){modal(`<div class="eb" style="color:var(--olive)">Denní zápis</div><h2 style="margin:6px 0 4px">Dnešní váha</h2><p class="small mute">Ráno nalačno, po toaletě. Propíše se do grafu i do check-inu.</p><input id="wnew" type="number" step="0.1" inputmode="decimal" value="${S.weight}" style="font-size:28px;text-align:center;margin-top:10px"><div class="row" style="margin-top:12px"><button class="btn" style="flex:1" data-act="wsave">Uložit</button><button class="btn gh" data-act="close">Zrušit</button></div>`);setTimeout(()=>document.getElementById('wnew')?.select(),50);return}if(k==='food'){go('vyziva');setTimeout(()=>document.getElementById('food')?.scrollIntoView({behavior:'smooth'}),60);return}go(k);return}
+ if(d.apil!==undefined){S.apil=d.apil;render();return}
+ if(d.delmat!==undefined){const m=S.mats.splice(+d.delmat,1)[0];toast('Smazáno: '+m.t);render();return}
  if(d.ach){const[x,y]=d.ach.split('|');ach(x,y);return}
  if(d.ci!==undefined){S.checkins[d.ci].done=true;toast('Odpověď odeslána');render();return}
  if(d.add){const ex=['Upper C','Běh Z2 30 min','Core 15 min','Lower C'];S.prog[d.add].push(ex[Math.floor(Math.random()*ex.length)]);render();return}
@@ -387,6 +438,10 @@ document.addEventListener('click',e=>{
  switch(d.act){
   case 'more':{const nav=d.nav==='c'?CN.filter(x=>!['home','trenink','checkin','academy'].includes(x[0])):TN.slice(4);modal(`<h3 style="margin-bottom:6px">Další sekce</h3>${nav.map(([k,l,c])=>`<a class="li" href="#${k}" data-close>${ico(k,c)}<span>${l}</span><span class="chev">›</span></a>`).join('')}<button class="btn gh w" style="margin-top:12px" data-act="close">Zavřít</button>`);break}
   case 'close':close();break;
+  case 'wsave':{const v=parseFloat(document.getElementById('wnew').value);if(!(v>30&&v<300)){toast('Zadej váhu v kg');break}S.weight=Math.round(v*10)/10;S.wLog=true;DATA.vaha.d[DATA.vaha.d.length-1]=S.weight;DATA.vaha.v=kg(S.weight);close();toast('Uloženo. Propsáno do grafu a check-inu.');render();break}
+  case 'matdone':S.mats[+d.i].v=100;close();toast('Hotovo ✓');render();break;
+  case 'hevy':if(!S.conn.hevy){S.conn.hevy=true;toast('Hevy propojeno');render()}else toast('Načteno z Hevy: Upper Body A, 12 sérií');break;
+  case 'addmat':{const t=document.getElementById('mn').value.trim();if(!t){toast('Napiš název materiálu');break}const f=document.getElementById('mf').value;S.mats.push({p:document.getElementById('mp').value,t,ty:document.getElementById('mt').value,m:'nové',f,v:0});toast(f==='all'?'Přidáno všem klientům':'Přidáno pro '+f);render();break}
   case 'travel':S.travel=!S.travel;toast(S.travel?'Režim cestování zapnut':'Zpět na běžný plán');render();break;
   case 'finish':S.plan[0][2]=true;toast('Trénink uložen');go('home');break;
   case 'notif':toast('Ondra poslal video feedback · Check-in v neděli');break;
@@ -397,8 +452,7 @@ document.addEventListener('click',e=>{
   case 'rec':toast('Nahrávání videa z kamery v ostré verzi');break;
   case 'voice':toast('Hlasovka z mikrofonu v ostré verzi');break;
   case 'pdf':toast('Report se stáhne jako PDF v ostré verzi');break;
-  case 'pwa':toast('Safari → Sdílet → Přidat na plochu');break;
-  case 'lesson':toast('Otevře se lekce s videem');break;
+  case 'pwa':modal(`<h3>Přidat na plochu</h3><div class="li"><b style="width:80px">iPhone</b><span class="mute small">Safari → Sdílet → Přidat na plochu</span></div><div class="li"><b style="width:80px">Android</b><span class="mute small">Chrome → ⋮ → Nainstalovat aplikaci / Přidat na plochu</span></div><button class="btn gh w" style="margin-top:12px" data-act="close">Zavřít</button>`);break;
   default:if(d.act)toast('V ostré verzi se otevře formulář');
  }
 });
@@ -406,8 +460,8 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.search!==undefined){S.q=t.value;const p=t.selectionStart;render();const n=document.querySelector('[data-search]');n.focus();n.setSelectionRange(p,p)}
  if(t.dataset.ev!==undefined)document.getElementById('ev').textContent=t.value;
  if(t.dataset.calc!==undefined){const m=(+document.getElementById('fp').value||0)*(+document.getElementById('fn').value||0);const f=v=>v.toLocaleString('cs-CZ')+' Kč';document.getElementById('cm').textContent=f(m);document.getElementById('cy').textContent=f(m*12)}});
-document.addEventListener('change',e=>{const i=e.target.dataset.ph;if(i!==undefined&&e.target.files[0]){const el=document.getElementById('ph'+i);el.style.backgroundImage=`url(${URL.createObjectURL(e.target.files[0])})`;el.textContent=''}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('change',e=>{if(e.target.dataset.matfor!==undefined){S.matFor=e.target.value;render();return}if(e.target.dataset.up!==undefined&&e.target.files[0]){const n=e.target.files[0].name;const i=document.getElementById('mn');if(i&&!i.value)i.value=n.replace(/\.[^.]+$/,'');toast('Soubor připraven: '+n);return}const i=e.target.dataset.ph;if(i!==undefined&&e.target.files[0]){const el=document.getElementById('ph'+i);el.style.backgroundImage=`url(${URL.createObjectURL(e.target.files[0])})`;el.textContent=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.id==='wnew')document.querySelector('[data-act=wsave]')?.click()});
 render();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
