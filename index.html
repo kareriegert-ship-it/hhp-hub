@@ -64,7 +64,7 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto}
 .logo b{font-style:italic;font-weight:700;font-size:18px;letter-spacing:-.01em;display:block;line-height:1}
 .logo span{font-size:9px;letter-spacing:.18em;color:var(--dim);display:block;margin-top:2px}
-.logo svg{width:22px;height:26px}
+.logo img{width:15px;height:26px}
 /* shell */
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 57px)}
 .side{border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;display:flex;flex-direction:column;gap:2px}
@@ -148,7 +148,7 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
 </style>
 </head>
 <body>
-<header id="top"><a class="logo" href="#login"><svg viewBox="0 0 22 26" fill="#b5c5a0"><path d="M7 0h15l-4 4.6H3zM5.2 7h15l-4 4.6H1.2zM5.2 14h15l-4 4.6H1.2zM7 21h15l-4 4.6H3z" transform="skewX(-12) translate(4 0)"/></svg><div><b>HHP.</b><span>PERFORMANCE HUB</span></div></a><div class="seg" id="zone"><button data-zone="home">Client Zone</button><button data-zone="c-prehled">Coach Center</button></div></header>
+<header id="top"><a class="logo" href="#login"><img src="icons/logo.png" alt="HHP" style="width:15px;height:26px"><div><b>HHP.</b><span>PERFORMANCE HUB</span></div></a><div class="seg" id="zone"><button data-zone="home">Client Zone</button><button data-zone="c-prehled">Coach Center</button></div></header>
 <div id="root"></div>
 <div class="modal" id="modal"><div class="sheet" id="msheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -180,7 +180,7 @@ const P={
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P[k]||''}</svg>`;
 const ico=(k,c)=>`<span class="ico" style="background:${c}1f;color:${c}">${svg(k)}</span>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const logoSvg=(c='#b5c5a0')=>`<svg viewBox="0 0 22 26" fill="${c}" style="width:22px;height:26px"><path d="M7 0h15l-4 4.6H3zM5.2 7h15l-4 4.6H1.2zM5.2 14h15l-4 4.6H1.2zM7 21h15l-4 4.6H3z" transform="skewX(-12) translate(4 0)"/></svg>`;
+const logoSvg=()=>`<img src="icons/logo.png" alt="HHP" style="width:15px;height:26px">`;
 
 /* ---------- data ---------- */
 const PIL=[['PERFORMANCE','Trénink, síla, kondice',C.amber,78],['PHYSIQUE','Postava a výživa',C.blue,84],['VITALITY','Spánek, regenerace, energie',C.teal,71],['FREEDOM','Režim a životní styl',C.olive,88]];
